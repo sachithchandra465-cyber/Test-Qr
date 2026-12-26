@@ -1,0 +1,496 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090b12">
+  <meta name="description" content="Link a WhatsApp device with a QR code or pairing code.">
+  <title>Cyber Panda Md Session</title>
+  <style>
+  
+  
+/* CYBER PANDA MD - NEON GRADIENT FIX */
+
+body {
+  background:
+    radial-gradient(ellipse at top left, #063c60, transparent 50%),
+    radial-gradient(ellipse at bottom right, #430b72, transparent 50%),
+    linear-gradient(135deg, #030817, #071b30, #160b2c) !important;
+  color: #ffffff !important;
+}
+
+.brand-mark {
+  background: linear-gradient(135deg, #00eaff, #743bff) !important;
+  border: none !important;
+  color: white !important;
+  box-shadow: 0 0 25px #00eaff88 !important;
+}
+
+h1 {
+  background: linear-gradient(90deg, #00f5ff, #168bff, #a000ff, #ff36a6) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+}
+
+.card {
+  background: linear-gradient(145deg, #10263b, #10102b, #281044) !important;
+  border: 1px solid #00eaff88 !important;
+  box-shadow: 0 0 30px #00aaff25, 0 0 50px #8a00ff20 !important;
+}
+
+.pairing-layout > .panel {
+  background: linear-gradient(145deg, #102c42, #21103c) !important;
+  border: 1px solid #00eaff66 !important;
+}
+
+.tabs {
+  background: #080d1b !important;
+  border-color: #00eaff66 !important;
+}
+
+.tab[aria-selected="true"] {
+  background: linear-gradient(100deg, #00d9ff, #276dff, #8b24ff) !important;
+  color: white !important;
+  border-color: #00eaff !important;
+  box-shadow: 0 0 20px #00cfff66 !important;
+}
+
+.button {
+  background: linear-gradient(100deg, #00d9ff, #2878ff, #8c24ff) !important;
+  color: white !important;
+  border: 1px solid #00eaff !important;
+  box-shadow: 0 0 20px #007bff55 !important;
+}
+
+.button.secondary {
+  background: linear-gradient(110deg, #102c47, #32104d) !important;
+  color: #ffffff !important;
+  border: 1px solid #00eaff !important;
+}
+
+.phone-row {
+  background: linear-gradient(120deg, #07192c, #1b1035) !important;
+  border: 1px solid #00d9ff !important;
+}
+
+.phone-prefix {
+  color: #00efff !important;
+}
+
+input[type="tel"] {
+  color: white !important;
+}
+
+.result {
+  background: linear-gradient(135deg, #062b42, #281044) !important;
+  border-color: #00eaff !important;
+}
+
+.code {
+  background: linear-gradient(100deg, #063c5c, #461078) !important;
+  border-color: #00efff !important;
+  color: white !important;
+}
+
+.qr-wrap {
+  background: radial-gradient(circle, #123d60, #160d30) !important;
+  border-color: #00eaff !important;
+}
+
+.instructions {
+  background: linear-gradient(110deg, #102b42, #28103f) !important;
+  border-color: #00eaff55 !important;
+  color: #d5eaff !important;
+}
+
+.channel {
+  background: linear-gradient(110deg, #102c47, #30104c) !important;
+  border-color: #00eaff !important;
+  color: white !important;
+}
+
+.card-kicker,
+.result-title,
+.instructions strong {
+  color: #00efff !important;
+}
+
+.feedback.success {
+  background: #00ff9d18 !important;
+  border-color: #00ff9d !important;
+}
+
+.feedback.error {
+  background: #ff267018 !important;
+  border-color: #ff2670 !important;
+}
+
+.status-dot {
+  background: #00ff9d !important;
+  box-shadow: 0 0 15px #00ff9d !important;
+}
+
+    :root{color-scheme:dark;--bg:#08090b;--surface:#111316;--surface-2:#171a1e;--panel:#0c0e10;--line:#292d32;--text:#f4f5f6;--muted:#9a9fa6;--soft:#c9cdd2;--accent:#d9e0dc;--green:#25d366;--red:#ff7474}
+    *{box-sizing:border-box}
+    [hidden]{display:none!important}
+    html{scroll-behavior:smooth}
+    body{margin:0;min-height:100svh;background:radial-gradient(ellipse at 50% -20%,#262b29 0,transparent 48%),linear-gradient(145deg,#08090b,#0d0f11 58%,#090a0c);color:var(--text);font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;padding:clamp(12px,2vw,24px);display:grid;place-items:center}
+    button,input{font:inherit}
+    button{ -webkit-tap-highlight-color:transparent}
+    .shell{width:min(100%,1120px);margin:auto}
+    .page-header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:nowrap;margin:0 0 14px}
+    .brand{display:flex;align-items:center;gap:13px;min-width:0}
+    .brand-mark{width:44px;height:44px;display:grid;place-items:center;flex:none;border:1px solid #ffffff1c;border-radius:14px;background:linear-gradient(145deg,#24282a,#111315);color:#f5f7f5;box-shadow:inset 0 1px #ffffff12}
+    .brand-mark svg{width:23px;height:23px}
+    .brand-copy{min-width:0;flex:1 1 auto}
+    .eyebrow{margin:0 0 2px;color:#aeb4b0;font-size:.68rem;font-weight:800;letter-spacing:.19em;text-transform:uppercase}
+    h1{margin:0;font-size:clamp(1.25rem,3vw,1.65rem);line-height:1.2;letter-spacing:-.04em;color:#f7f8f7}
+    .community-links{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex:0 0 auto;flex-wrap:nowrap;white-space:nowrap}
+    .channel{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;white-space:nowrap;word-break:keep-all;overflow-wrap:normal;line-height:1.2;gap:7px;color:#e7eae8;text-decoration:none;border:1px solid var(--line);background:#111416;border-radius:999px;padding:9px 13px;font-size:clamp(.62rem,2.4vw,.76rem);font-weight:750;transition:background .18s ease,border-color .18s ease,transform .18s ease}
+    .channel:hover{border-color:#59635d;background:#1a201c;transform:translateY(-1px)}
+    .card{position:relative;overflow:hidden;width:100%;padding:clamp(16px,2vw,24px);border:1px solid #ffffff17;border-radius:26px;background:linear-gradient(145deg,#151719f5,#101214f7);box-shadow:0 28px 90px #0009}
+    .card:before{content:"";position:absolute;inset:0 0 auto;height:1px;background:linear-gradient(90deg,transparent,#d5ddd788,transparent)}
+    .card-heading{margin:0 0 14px}
+    .pairing-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:stretch}
+    .pairing-layout>.panel{min-width:0;padding:16px;border:1px solid #ffffff12;border-radius:19px;background:linear-gradient(155deg,#111513,#0c0e0f)}
+    .pairing-layout>.panel[hidden]{display:none}
+    .pairing-layout .instructions{margin-top:10px}
+    .desktop-scan-instructions{display:none}
+    @media(min-width:900px){.desktop-scan-instructions{display:block}.mobile-scan-instructions{display:none}}
+    .pairing-layout .qr-wrap{min-height:230px}
+    .pairing-layout .qr-start-row{margin-top:10px}
+    .card-kicker{display:inline-flex;align-items:center;gap:8px;margin:0 0 10px;color:#c5cbc6;font-size:.7rem;font-weight:800;letter-spacing:.15em;text-transform:uppercase}
+    .card-kicker:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 12px #25d36688}
+    .lead{margin:0;color:var(--muted);font-size:.92rem}
+    .tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:5px;background:#090b0d;border:1px solid #ffffff0e;border-radius:15px;margin-bottom:22px}
+    .tab{min-height:48px;border:1px solid transparent;border-radius:11px;color:#969da3;background:transparent;font-size:.88rem;font-weight:750;cursor:pointer;transition:.18s ease}
+    .tab[aria-selected="true"]{background:#242927;border-color:#414a44;color:#f5f7f5;box-shadow:0 3px 12px #0005}
+    .tab:hover:not([aria-selected="true"]){color:#e6e9e6;background:#ffffff06}
+    .tab:focus-visible,.button:focus-visible,input:focus-visible,.channel:focus-visible{outline:2px solid #d7e0da;outline-offset:3px}
+    .panel[hidden]{display:none}
+    .field-label{display:block;color:#e7eae8;font-size:.85rem;font-weight:750;margin-bottom:9px}
+    .phone-row{display:flex;align-items:center;gap:12px;border:1px solid #343a3e;border-radius:15px;background:#0b0d0f;padding:0 16px;transition:border-color .18s ease,box-shadow .18s ease}
+    .phone-row:focus-within{border-color:#8c9990;box-shadow:0 0 0 3px #b9c7bd18}
+    .phone-prefix{color:#e1e6e2;font-weight:800;font-size:1.05rem}
+    input[type="tel"]{width:100%;min-width:0;background:transparent;border:0;outline:0;color:var(--text);padding:17px 0;letter-spacing:.035em;font-size:1rem}
+    input::placeholder{color:#646c70;letter-spacing:0}
+    .field-hint{color:#858d91;font-size:.77rem;margin:9px 0 0}
+    .button{width:100%;min-height:51px;border:1px solid #dce5de;border-radius:14px;padding:12px 17px;display:inline-flex;justify-content:center;align-items:center;gap:9px;font-weight:800;cursor:pointer;transition:transform .16s ease,background .16s ease,border-color .16s ease,opacity .16s ease;background:#e8eee9;color:#111512;box-shadow:0 8px 24px #0003}
+    .button:hover:not(:disabled){background:#fff;transform:translateY(-1px)}
+    .button:active:not(:disabled){transform:translateY(0)}
+    .button:disabled{opacity:.58;cursor:wait;box-shadow:none}
+    .button.secondary{background:#191d1f;border-color:#353b3e;color:#e8ece9;box-shadow:none}
+    .button.secondary:hover:not(:disabled){background:#242a27;border-color:#566159}
+    .generate{margin-top:17px}
+    .feedback{display:none;margin-top:14px;padding:12px 14px;border-radius:12px;border:1px solid #ffffff17;background:#ffffff06;color:#dce2dd;font-size:.84rem;overflow-wrap:anywhere}
+    .feedback.show{display:block}
+    .feedback.error{color:#ffdada;border-color:#ff74744d;background:#ff747410}
+    .feedback.success{color:#c9f7d8;border-color:#25d36645;background:#25d3660d}
+    .result{display:none;margin-top:20px;padding:20px;border:1px solid #ffffff18;border-radius:17px;background:linear-gradient(145deg,#0c100e,#101412);text-align:center}
+    .result.show{display:block}
+    .result-title{margin:0 0 10px;color:#aab2ac;font-size:.7rem;font-weight:850;letter-spacing:.16em;text-transform:uppercase}
+    .code{display:inline-block;max-width:100%;padding:13px 17px;border:1px dashed #a8b7ab88;border-radius:12px;background:#171c18;color:#f5f8f5;font:800 clamp(1.8rem,6vw,2.55rem)/1.2 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.16em;overflow-wrap:anywhere}
+    .result-note{color:var(--muted);font-size:.8rem;margin:12px 0 16px}
+    .qr-intro{margin:0 0 14px;color:var(--muted);font-size:.86rem}
+    .qr-start-row{display:flex;justify-content:center;margin:10px auto 0;max-width:340px}
+    .qr-start-row .button{margin:0}
+    .qr-wrap{min-height:230px;display:grid;place-items:center;border:1px dashed #454c48;border-radius:18px;background:radial-gradient(circle at center,#171c19,#0b0d0e 72%);padding:18px}
+    .qr-image{display:block;width:min(100%,210px);height:auto;aspect-ratio:1;object-fit:contain;padding:9px;border-radius:15px;background:#fff;box-shadow:0 12px 40px #0007}
+    .qr-placeholder{text-align:center;color:#a0a8a2;max-width:31ch;font-size:.87rem}
+    .qr-placeholder svg{display:block;margin:0 auto 13px;color:#d1d9d2}
+    .status-line{display:flex;align-items:flex-start;gap:10px;margin-top:9px;color:#c5cdc7;font-size:.83rem;min-height:24px}
+    .status-dot{flex:none;width:8px;height:8px;border-radius:50%;margin-top:7px;background:#b5beb7;box-shadow:0 0 10px #b5beb766}
+    .status-line[data-kind="success"] .status-dot{background:var(--green);box-shadow:0 0 12px #25d36699}
+    .status-line[data-kind="error"] .status-dot{background:var(--red);box-shadow:0 0 12px #ff747499}
+    .qr-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+    .qr-start-row .button{min-height:52px}
+    .instructions{margin:10px 0 0;padding:10px 12px;background:#ffffff06;border:1px solid #ffffff0b;border-radius:13px;color:#9ba39d;font-size:.78rem}
+    .instructions strong{color:#e1e6e2}
+    .spin{width:16px;height:16px;border:2px solid #11111145;border-top-color:#111;border-radius:50%;animation:spin .7s linear infinite}
+    .button.secondary .spin{border-color:#ffffff55;border-top-color:#fff}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    @media(min-width:900px){body{padding:12px 22px}.shell{width:min(100%,1180px)}.tabs{display:none}.pairing-layout{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.pairing-layout>.panel{display:block!important}.card-kicker{margin-bottom:6px}.lead{font-size:.86rem}.field-hint{margin-top:6px}.generate{margin-top:12px}.qr-image{width:min(100%,205px)}.qr-wrap{min-height:220px}.instructions{font-size:.74rem;line-height:1.4}}
+    @media(max-width:899px){.pairing-layout{display:block}.pairing-layout>.panel{padding:0;border:0;border-radius:0;background:transparent}}
+    @media(max-width:620px){body{padding:12px;place-items:start center}.shell{width:100%;min-width:0}.page-header{align-items:center;flex-direction:row;flex-wrap:nowrap;gap:clamp(5px,1.8vw,10px);margin-bottom:16px}.brand-copy{flex:1 1 auto;min-width:0}.brand-copy h1{font-size:clamp(1rem,4.7vw,1.4rem);white-space:nowrap;letter-spacing:-.045em}.community-links{justify-content:flex-end;flex:0 0 auto;min-width:0}.channel{padding:9px 11px;font-size:clamp(.64rem,2.9vw,.8rem)}.card{padding:21px 16px;border-radius:21px}.card-heading{margin-bottom:20px}.tabs{margin-bottom:19px}.tab{min-height:45px;font-size:.84rem}.qr-wrap{min-height:285px;padding:12px}.qr-image{width:min(100%,72vw,260px)}.qr-actions{grid-template-columns:1fr}.instructions{font-size:.74rem}}
+    @media(max-width:360px){body{padding:9px}.page-header{gap:4px}.brand-copy h1{font-size:clamp(.9rem,4.25vw,1.08rem);white-space:nowrap}.channel{padding:7px 7px;font-size:clamp(.56rem,2.55vw,.68rem);letter-spacing:-.02em}.card{padding:18px 13px}.code{font-size:1.65rem;letter-spacing:.1em}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="page-header">
+      <div class="brand-copy">
+        <h1 id="page-title">Cyber Panda Md Session</h1>
+      </div>
+      <nav class="community-links" aria-label="Sachith Chandra">
+        <a class="channel" href="https://chat.whatsapp.com/EMlMJMFk5gl6zZEBiiBiaE" target="_blank" rel="noopener noreferrer">Join our Channel ↗</a>
+      </nav>
+    </header>
+    <section class="card" aria-labelledby="page-title">
+      <div class="card-heading">
+        <p class="card-kicker">Secure session setup</p>
+        <p class="lead">Choose how you want to connect your WhatsApp account. Your session details will be handled after linking.</p>
+      </div>
+      <div class="tabs" role="tablist" aria-label="Pairing method">
+        <button class="tab" id="tab-code" role="tab" aria-selected="true" aria-controls="panel-code" type="button">Pairing code</button>
+        <button class="tab" id="tab-qr" role="tab" aria-selected="false" aria-controls="panel-qr" type="button">QR code</button>
+      </div>
+      <div class="pairing-layout">
+      <section class="panel" id="panel-code" role="tabpanel" aria-labelledby="tab-code">
+        <form id="code-form" novalidate>
+          <label class="field-label" for="phone-number">WhatsApp number with country code</label>
+          <div class="phone-row"><span class="phone-prefix" aria-hidden="true">+</span><input id="phone-number" name="number" type="tel" inputmode="numeric" autocomplete="tel" placeholder="+94720831920" maxlength="18" aria-describedby="phone-hint code-feedback"></div>
+          <p class="field-hint" id="phone-hint">Enter digits only, including your country code. Example: +94720831920.</p>
+          <button class="button generate" id="get-code" type="submit"><span class="button-label">Get pairing code</span></button>
+        </form>
+        <div class="feedback" id="code-feedback" role="status" aria-live="polite"></div>
+        <div class="result" id="code-result" aria-live="polite">
+          <p class="result-title">Your pairing code</p>
+          <div class="code" id="pair-code"></div>
+          <p class="result-note">Enter this code on the phone you want to link.</p>
+          <button class="button secondary" id="copy-code" type="button">Copy code</button>
+        </div>
+        <p class="instructions"><strong>On your phone:</strong> WhatsApp → Linked devices → Link a device → Link with phone number instead.</p>
+        <p class="instructions desktop-scan-instructions"><strong>Scan steps:</strong> Open WhatsApp → Linked devices → Link a device, then scan the code. Keep credentials private; anyone with them can control your linked account.</p>
+      </section>
+      <section class="panel" id="panel-qr" role="tabpanel" aria-labelledby="tab-qr" hidden>
+        <div class="qr-wrap" id="qr-wrap">
+          <div class="qr-placeholder" id="qr-placeholder"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 14h2v2h-2zM14 18h2v2h-2zM18 18h2v2h-2z" stroke="currentColor" stroke-width="1.5"/></svg><span id="qr-placeholder-text">Your QR code will appear here after you start.</span></div>
+          <img class="qr-image" id="qr-image" alt="WhatsApp device linking QR code" hidden>
+        </div>
+        <div class="qr-start-row"><button class="button generate" id="start-qr" type="button">Start QR pairing</button></div>
+        <div class="status-line" id="qr-status" data-kind="info" role="status" aria-live="polite"><span class="status-dot"></span><span id="qr-status-text">Ready when you are.</span></div>
+        <div class="qr-actions"><button class="button secondary" id="refresh-qr" type="button" hidden>Get a new QR code</button></div>
+        <p class="instructions mobile-scan-instructions"><strong>Scan steps:</strong> Open WhatsApp → Linked devices → Link a device, then scan the code. Keep credentials private; anyone with them can control your linked account.</p>
+      </section>
+      </div>
+
+    </section>
+  </main>
+  <script>
+    const tabs = [...document.querySelectorAll('.tab')];
+    const panels = [...document.querySelectorAll('.panel')];
+    const form = document.getElementById('code-form');
+    const phoneInput = document.getElementById('phone-number');
+    const codeButton = document.getElementById('get-code');
+    const codeFeedback = document.getElementById('code-feedback');
+    const codeResult = document.getElementById('code-result');
+    const pairCode = document.getElementById('pair-code');
+    const qrButton = document.getElementById('start-qr');
+    const refreshQrButton = document.getElementById('refresh-qr');
+    const qrImage = document.getElementById('qr-image');
+    const qrPlaceholder = document.getElementById('qr-placeholder');
+    const qrPlaceholderText = document.getElementById('qr-placeholder-text');
+    const qrStatus = document.getElementById('qr-status');
+    const qrStatusText = document.getElementById('qr-status-text');
+    let qrSessionId = null;
+    let qrTimer = null;
+    let lastQr = '';
+
+    function setBusy(button, busy, label) {
+      button.disabled = busy;
+      button.innerHTML = busy ? '<span class="spin" aria-hidden="true"></span><span>' + label + '</span>' : label;
+    }
+
+    function setFeedback(element, message, kind) {
+      element.textContent = message;
+      element.className = 'feedback show' + (kind ? ' ' + kind : '');
+    }
+
+    function setQrStatus(message, kind = 'info') {
+      qrStatus.dataset.kind = kind;
+      qrStatusText.textContent = message;
+    }
+
+    let currentMode = 'code';
+    const desktopLayout = window.matchMedia('(min-width: 900px)');
+
+    function chooseMode(mode) {
+      currentMode = mode;
+      tabs.forEach(tab => {
+        const selected = tab.id === (mode === 'code' ? 'tab-code' : 'tab-qr');
+        tab.setAttribute('aria-selected', String(selected));
+        tab.tabIndex = selected ? 0 : -1;
+      });
+      if (desktopLayout.matches) {
+        panels.forEach(panel => { panel.hidden = false; });
+      } else {
+        panels.forEach(panel => { panel.hidden = panel.id !== (mode === 'code' ? 'panel-code' : 'panel-qr'); });
+      }
+    }
+
+    desktopLayout.addEventListener('change', () => chooseMode(currentMode));
+    chooseMode('code');
+
+    async function responseData(response) {
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(data.error || 'Request failed. Please try again.');
+      return data;
+    }
+
+    form.addEventListener('submit', async event => {
+      event.preventDefault();
+      const number = phoneInput.value.replace(/\D/g, '');
+      codeResult.classList.remove('show');
+      codeFeedback.className = 'feedback';
+      if (number.length < 7 || number.length > 15) {
+        setFeedback(codeFeedback, 'Enter a valid number with country code (7–15 digits).', 'error');
+        phoneInput.focus();
+        return;
+      }
+      setBusy(codeButton, true, 'Requesting code…');
+      try {
+        const data = await responseData(await fetch('/code?number=' + encodeURIComponent(number), { cache: 'no-store' }));
+        if (!data.code) throw new Error('No pairing code was returned. Please retry.');
+        const rawCode = String(data.code).replace(/\s/g, '');
+        pairCode.textContent = rawCode.replace(/(.{4})/g, '$1 ').trim();
+        codeResult.classList.add('show');
+        let copied = false;
+        try {
+          await navigator.clipboard.writeText(rawCode);
+          copied = true;
+        } catch {}
+        setFeedback(
+          codeFeedback,
+          copied
+            ? 'Pairing code created and copied. Enter it in WhatsApp on the phone you are linking.'
+            : 'Pairing code created. Use the Copy code button to copy it, then enter it in WhatsApp.',
+          'success'
+        );
+      } catch (error) {
+        setFeedback(codeFeedback, error.message || 'Could not create a pairing code.', 'error');
+      } finally {
+        setBusy(codeButton, false, 'Get pairing code');
+      }
+    });
+
+    document.getElementById('copy-code').addEventListener('click', async () => {
+      const value = pairCode.textContent.replace(/\s/g, '');
+      try {
+        await navigator.clipboard.writeText(value);
+        setFeedback(codeFeedback, 'Pairing code copied.', 'success');
+      } catch {
+        setFeedback(codeFeedback, 'Select and copy the code manually.', 'error');
+      }
+    });
+
+    function stopQrPolling() {
+      if (qrTimer) clearTimeout(qrTimer);
+      qrTimer = null;
+    }
+
+    async function pollQr(id) {
+      if (id !== qrSessionId) return;
+      try {
+        const data = await responseData(await fetch('/qr/latest/' + encodeURIComponent(id), { cache: 'no-store' }));
+        if (id !== qrSessionId) return;
+        if (data.qr && data.qr !== lastQr) {
+          qrImage.src = data.qr;
+          qrImage.hidden = false;
+          qrPlaceholder.hidden = true;
+          lastQr = data.qr;
+        }
+        if (data.status === 'waiting') setQrStatus('QR ready. Scan it now in WhatsApp → Linked devices.', 'info');
+        else if (data.status === 'connecting') setQrStatus(data.message || 'Connecting securely…', 'info');
+        else if (data.status === 'paired') {
+          qrImage.hidden = true;
+          qrPlaceholder.hidden = false;
+          qrPlaceholderText.textContent = 'Device linked. Preparing credentials for delivery…';
+          setQrStatus(data.message || 'Device linked. Preparing your credentials…', 'success');
+        }
+        else if (data.status === 'complete') {
+          setQrStatus(data.message || 'Credentials sent to your WhatsApp.', 'success');
+          qrImage.hidden = true;
+          qrPlaceholder.hidden = false;
+          qrPlaceholderText.textContent = 'Linked. Check WhatsApp for your credentials and setup message.';
+          stopQrPolling();
+          qrButton.hidden = true;
+          refreshQrButton.hidden = false;
+          return;
+        } else if (data.status === 'error') {
+          setQrStatus(data.error || 'Pairing failed. Start a fresh QR code.', 'error');
+          qrImage.hidden = true;
+          qrPlaceholder.hidden = false;
+          qrPlaceholderText.textContent = 'This QR session has ended. Start a fresh code to try again.';
+          stopQrPolling();
+          qrButton.hidden = true;
+          refreshQrButton.hidden = false;
+          return;
+        }
+        qrTimer = setTimeout(() => pollQr(id), 1400);
+      } catch (error) {
+        setQrStatus(error.message || 'Could not check QR status.', 'error');
+        stopQrPolling();
+        qrButton.hidden = true;
+        refreshQrButton.hidden = false;
+      }
+    }
+
+    async function startQr() {
+      stopQrPolling();
+      qrSessionId = null;
+      lastQr = '';
+      qrImage.hidden = true;
+      qrImage.removeAttribute('src');
+      qrPlaceholder.hidden = false;
+      qrPlaceholderText.textContent = 'Preparing a fresh QR code…';
+      refreshQrButton.hidden = true;
+      qrButton.hidden = false;
+      setBusy(qrButton, true, 'Starting QR…');
+      setQrStatus('Starting a secure connection…');
+      try {
+        const data = await responseData(await fetch('/qr', { method: 'POST', cache: 'no-store' }));
+        qrSessionId = data.id;
+        if (!qrSessionId) throw new Error('The server did not create a QR session.');
+        setBusy(qrButton, false, 'Cancel');
+        qrButton.classList.add('secondary');
+        pollQr(qrSessionId);
+      } catch (error) {
+        setBusy(qrButton, false, 'Start QR pairing');
+        qrButton.hidden = false;
+        setQrStatus(error.message || 'Could not start QR pairing.', 'error');
+        refreshQrButton.hidden = true;
+      }
+    }
+
+    async function cancelQr() {
+      const id = qrSessionId;
+      stopQrPolling();
+      qrSessionId = null;
+      if (id) await fetch('/qr/' + encodeURIComponent(id), { method: 'DELETE' }).catch(() => {});
+      qrButton.disabled = false;
+      qrButton.hidden = false;
+      qrButton.classList.remove('secondary');
+      setBusy(qrButton, false, 'Start QR pairing');
+      refreshQrButton.hidden = true;
+      qrImage.hidden = true;
+      qrImage.removeAttribute('src');
+      qrPlaceholder.hidden = false;
+      qrPlaceholderText.textContent = 'Your QR code will appear here after you start.';
+      lastQr = '';
+      setQrStatus('QR session cancelled.');
+    }
+
+    tabs.forEach((tab, index) => {
+      tab.addEventListener('click', () => chooseMode(tab.id === 'tab-code' ? 'code' : 'qr'));
+      tab.addEventListener('keydown', event => {
+        if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+        event.preventDefault();
+        const next = tabs[(index + (event.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+        next.focus();
+        next.click();
+      });
+    });
+    qrButton.addEventListener('click', () => {
+      if (qrSessionId) cancelQr();
+      else startQr();
+    });
+    refreshQrButton.addEventListener('click', startQr);
+    window.addEventListener('pagehide', () => {
+      stopQrPolling();
+      if (qrSessionId) navigator.sendBeacon('/qr/' + encodeURIComponent(qrSessionId) + '/cancel');
+    });
+  </script>
+</body>
+</html>
