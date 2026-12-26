@@ -1,3 +1,5 @@
+<img width="1672" height="941" alt="1000036207" src="https://github.com/user-attachments/assets/86b9ce74-8c88-412c-9415-a9ad5f724d6d" />
+
 # 📱 WHATSAPP SESSION GENERATOR
 
 A simple and reliable web-based tool for generating WhatsApp `creds.json` session files for your WhatsApp bot.
